@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: vr_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "024625"
+      POSTGRES_DB: vr_moto_db
+    volumes:
+      - ./Database/restore.sh:/docker-entrypoint-initdb.d/restore.sh
+      - ./Database/back_up3.sql:/tmp/back_up3.sql
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: vr_backend
+    ports:
+      - "3000:3000" 
+    depends_on:
+      - db
+    environment:
+      - PGHOST=db
+      - PGPORT=5432
+      - PGUSER=postgres
+      - PGPASSWORD=024625
+      - PGDATABASE=vr_moto_db
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: vr_frontend
+    ports:
+      - "5173:5173" 
+    depends_on:
+      - backend

@@ -1,0 +1,13 @@
+# Node Modules
+node_modules/
+
+# Environment Variables
+.env
+
+# Docker
+docker-compose.override.yml
+*.log
+
+# System files
+.DS_Store
+.vscode/
